@@ -1,0 +1,51 @@
+# X (Twitter) Post Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the X (Twitter) Post Scraper Apify Actor, returning public X post rows and deterministic engagement summaries by link or id without login.
+
+## What it is
+
+X (Twitter) Post Scraper A2A is a self-hostable A2A v1.0 agent that wraps the public Apify Actor at https://apify.com/benthepythondev/x-post-scraper. Give it X post links or ids and it returns one normalized row per post: full text, exact date, likes, reposts, replies, quotes, bookmarks, views, hashtags, mentions, links, photos and video files, quote and repost ids, and the author with follower count. It needs no X account, cookies or X API key. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `xposts.get_posts`: fetch public X posts by link (`https://x.com/<name>/status/<id>`, twitter.com and mobile links work) or bare id. Input is `postUrls` (1 to 100 entries per run) and `maxItems` (1 to 100). Returns post rows with id, url, text, lang, createdAt, likeCount, retweetCount, replyCount, quoteCount, bookmarkCount, viewCount, hashtags, mentions, urls, media (type, url, videoUrl, altText), isQuote, quotedPostId, isRepost, repostedPostId, possiblySensitive, editedVersions, author and scrapedAt. Deleted or protected posts are not returned and are not charged.
+- `xposts.engagement_summary`: run the same lookup and compute post count, totals and averages for likes, reposts, replies, quotes, bookmarks and views, per-author counts and totals, language counts, top 20 hashtags, media counts by type, quote and repost counts, and the oldest and newest post dates from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-x-post-a2a.git
+cd apify-x-post-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful lookup runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Product page, live pricing and limits: https://apify.com/benthepythondev/x-post-scraper
+- Source: https://github.com/benthepythondev00/apify-x-post-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"postUrls":["https://x.com/NASA/status/2109320622882873464","20"],"maxItems":5}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or X Corp.

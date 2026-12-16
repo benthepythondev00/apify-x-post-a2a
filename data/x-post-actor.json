@@ -1,0 +1,50 @@
+{
+  "actor": "benthepythondev/x-post-scraper",
+  "actor_id": "sZXWX26WdJb4cg9nQ",
+  "name": "x-post-scraper",
+  "title": "X (Twitter) Post Scraper - No Login, By URL",
+  "username": "benthepythondev",
+  "description": "Scrape X (Twitter) posts by link or id without login, cookies or API key: full text, exact date, likes, reposts, replies, quotes, bookmarks, views, hashtags, mentions, links, photos and video files, quote and repost ids, and the author with followers. JSON/CSV.",
+  "categories": [
+    "SOCIAL_MEDIA",
+    "MARKETING",
+    "AI"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-rq7SEcF7LdhupItgi-dF4Rk1D0HR-threads-replies-scraper.png",
+  "store_url": "https://apify.com/benthepythondev/x-post-scraper",
+  "version": "1.0.5",
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 0.005,
+        "primary": false,
+        "one_time": false
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "Post",
+        "description": "One saved X post.",
+        "price_usd_free": 0.003,
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "postUrls": [
+      "https://x.com/NASA/status/2109320622882873464",
+      "20"
+    ],
+    "maxItems": 5
+  },
+  "stats": {
+    "total_runs": 1393,
+    "total_users": 7,
+    "users_30d": 2
+  },
+  "generated_at": "2026-12-16T02:28:17Z"
+}
